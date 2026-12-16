@@ -2,7 +2,6 @@ from http.server import BaseHTTPRequestHandler
 import json
 import os
 import urllib.request
-from urllib.parse import urlparse, parse_qs
 
 class handler(BaseHTTPRequestHandler):
 
@@ -36,9 +35,7 @@ class handler(BaseHTTPRequestHandler):
                 self.reply({"error": "API key missing"}, 500)
                 return
 
-            length = int(self.headers.get(
-                "Content-Length", 0
-            ))
+            length = int(self.headers.get("Content-Length", 0))
 
             if length < 1 or length > 8192:
                 self.reply({"error": "Invalid request"}, 400)
@@ -63,7 +60,7 @@ class handler(BaseHTTPRequestHandler):
             payload = {
                 "system_instruction": {
                     "parts": [{
-                        "text": "You are KATHU AI, a friendly Malayalam desk assistant created by Arjun N Asokan. Reply naturally in Malayalam. Keep answers short and suitable for voice."
+                        "text": "You are KATHU AI, a friendly Malayalam AI assistant created by Arjun N Asokan. Always reply naturally in Malayalam. Keep answers short and suitable for voice."
                     }]
                 },
                 "contents": [{
@@ -93,9 +90,8 @@ class handler(BaseHTTPRequestHandler):
                 "reply": answer
             })
 
-                except Exception as e:
+        except Exception as e:
             print("KATHU AI error:", type(e).__name__)
-            print("HTTP status:", getattr(e, "code", None))
             self.reply({
                 "error": "AI request failed",
                 "type": type(e).__name__,
