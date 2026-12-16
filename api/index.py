@@ -93,7 +93,11 @@ class handler(BaseHTTPRequestHandler):
                 "reply": answer
             })
 
-        except Exception:
+                except Exception as e:
+            print("KATHU AI error:", type(e).__name__)
+            print("HTTP status:", getattr(e, "code", None))
             self.reply({
-                "error": "AI request failed"
+                "error": "AI request failed",
+                "type": type(e).__name__,
+                "status": getattr(e, "code", None)
             }, 502)
